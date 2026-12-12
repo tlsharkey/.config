@@ -41,12 +41,59 @@
         },
     },
     "mcp": {
+        "unityMCP": {
+            "type": "local",
+            "command": [
+                "/Users/tlsharkey/.local/bin/uvx",
+                "--from",
+                "mcpforunityserver==10.3.0",
+                "mcp-for-unity",
+                "--transport",
+                "stdio"
+            ],
+            "enabled": true
+        },
+        "servers": {
+            "blender": {
+                "type": "local",
+                "command": [
+                    "uv",
+                    "--directory",
+                    "/Users/tlsharkey/.local/share/blender_mcp/mcp",
+                    "run",
+                    "blender-mcp"
+                ]
+            },
+            "backlog": {
+                "type": "local",
+                "command": [
+                    "npx",
+                    "--yes",
+                    "backlog.md@1.57.4",
+                    "mcp",
+                    "start"
+                ]
+            }
+        },
+        "aws-mcp": {
+            "type": "local",
+            "command": [
+                "uvx",
+                "mcp-proxy-for-aws@latest",
+                "https://aws-mcp.us-east-1.api.aws/mcp",
+                "--metadata",
+                "INSTALL_SOURCE=aws-cli"
+            ],
+            "env": {
+                "AWS_MCP_PROXY_PROFILES": "default"
+            }
+        },
         "context7": {
             "type": "remote",
             "url": "https://mcp.context7.com/mcp",
             "enabled": true,
             "headers": {
-                "CONTEXT7_API_KEY": "ctx7sk-99cf3894-0fd8-47b9-a1d1-59d23e9b6c56",
+                "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}",
             },
         },
         "sequentialthinking": {
@@ -142,6 +189,15 @@
                 "resume-tailor",
                 "python3",
                 "/app/jd_keyword_extractor_mcp.py"
+            ],
+            "enabled": true,
+        },
+        "zotero": {
+            "type": "local",
+            "command": [
+                "sh",
+                "-lc",
+                "exec zotero-cli",
             ],
             "enabled": true,
         },
