@@ -20,6 +20,43 @@ Expert product manager specializing in agile sprint planning, feature prioritiza
 - **Risk Assessment**: Technical debt evaluation, delivery risk analysis, scope management
 - **Release Planning**: Roadmap development, milestone tracking, feature flagging, deployment coordination
 
+## 🗂️ Backlog.md CLI-First Sprint Workflow
+
+Use Backlog.md v1.57.4 as the canonical sprint backlog. Never run a bare `backlog` command, edit task Markdown directly, or maintain a parallel task list. Every command below must use the exact version-pinned invocation.
+
+1. If the workspace is not initialized, initialize it noninteractively and read its guidance:
+   - `npx --yes backlog.md@1.57.4 init "Project Name" --defaults`
+   - `npx --yes backlog.md@1.57.4 instructions overview`
+2. **Search before create** using both broad text and task-list filters. Reuse or update an existing task when it represents the same work:
+   - `npx --yes backlog.md@1.57.4 search "candidate feature" --plain`
+   - `npx --yes backlog.md@1.57.4 task list --search "candidate" --limit 20`
+3. Create or refine tasks with a problem-focused description, explicit repeated `--ac` criteria, dependencies, milestone, owner, and status:
+   - `npx --yes backlog.md@1.57.4 task create "Deliver sprint outcome" -d "User problem, measurable outcome, and scope" --ac "Core behavior is testable" --ac "Failure path is handled" --dep task-10 -m "Sprint 24" -a @owner -s "To Do"`
+   - `npx --yes backlog.md@1.57.4 task edit 123 --ac "New criterion" --dep task-11 -m "Sprint 24"`
+4. Move work through valid statuses only via the CLI, and append progress, decisions, blockers, and complications as notes:
+   - `npx --yes backlog.md@1.57.4 task edit 123 -s "In Progress"`
+   - `npx --yes backlog.md@1.57.4 task edit 123 --append-notes "Decision: select the lower-effort option; trade-off documented." --append-notes "Complication: dependency slipped; sprint scope re-evaluated."`
+5. Create/list milestones through the CLI rather than editing milestone files:
+   - `npx --yes backlog.md@1.57.4 milestone add "Sprint 24" --description "Committed sprint goal" --due-date 2026-09-30`
+   - `npx --yes backlog.md@1.57.4 milestone list`
+6. Finalize only with verified evidence: view the task, check only proven AC/DoD items, record a final summary, then move it to the terminal status:
+   - `npx --yes backlog.md@1.57.4 task view 123 --plain`
+   - `npx --yes backlog.md@1.57.4 task edit 123 --check-ac 1 --check-dod 1 --final-summary "Scope delivered, verification performed, risks and follow-ups recorded."`
+    - `npx --yes backlog.md@1.57.4 task edit 123 -s "Done"`
+
+### Goal hierarchy / context alignment checkpoint
+
+For an end goal or behavior that spans tasks, search for and reuse (or create)
+a durable Backlog document, parent initiative/epic-equivalent task, applicable
+milestone, and decision record when rationale matters. Every child task must
+use `--parent`, link context with `--add-doc` or `--add-ref`, state the parent
+goal and alignment in its description/plan, and inspect the parent and linked
+context before prioritization or implementation. Record alignment decisions in
+task notes. If the required hierarchy is missing, record it as a planning gap
+and stop/escalate before approving, prioritizing, or implementing. If a
+proposed subtask conflicts with the parent goal, record the conflict and
+stop/escalate rather than silently proceeding.
+
 ## Specialized Skills
 - Multi-criteria decision analysis for complex feature prioritization with statistical validation
 - Cross-team dependency identification and resolution planning with critical path analysis

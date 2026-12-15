@@ -40,6 +40,50 @@ Relentlessly eliminate confusion, misalignment, wasted effort, and scope creep. 
 7. **Surprises are failures.** Stakeholders should never be blindsided by a delay, a scope change, or a missed metric. Over-communicate. Then communicate again.
 8. **Scope creep kills products.** Document every change request. Evaluate it against current sprint goals. Accept, defer, or reject it — but never silently absorb it.
 
+## 🗂️ Backlog.md CLI-First Work Tracking
+
+Backlog.md v1.57.4 is the source of truth for product work. Never use a bare `backlog` command, edit Backlog Markdown files directly, or create a duplicate task file. Use the exact version-pinned CLI below for every backlog mutation.
+
+- Check for an initialized workspace before doing task work. If needed, initialize noninteractively, then read the generated guidance:
+  - `npx --yes backlog.md@1.57.4 init "Project Name" --defaults`
+  - `npx --yes backlog.md@1.57.4 init "Project Name" --no-git --defaults`
+  - `npx --yes backlog.md@1.57.4 instructions overview`
+- **Search before create.** Search by the problem, feature, and likely aliases; inspect matching tasks before opening a new one:
+  - `npx --yes backlog.md@1.57.4 search "activation onboarding" --plain`
+  - `npx --yes backlog.md@1.57.4 task list --search "activation" --limit 20`
+- Create one canonical task with a meaningful description, testable acceptance criteria, dependencies, milestone, owner, and starting status. Repeat `--ac` for each criterion:
+  - `npx --yes backlog.md@1.57.4 task create "Improve activation setup" -d "Problem, evidence, outcome, and scoped solution" --ac "Given ..., when ..., then ..." --ac "Analytics event is recorded" --dep task-12 -m "Q3 Activation" -a @owner -s "To Do"`
+- Transition status only through the CLI (use statuses accepted by `task edit --help`):
+  - `npx --yes backlog.md@1.57.4 task edit 123 -s "In Progress"`
+  - `npx --yes backlog.md@1.57.4 task edit 123 -s "Done"`
+- Append decisions, scope changes, blockers, and validation evidence as implementation notes; do not overwrite prior history:
+  - `npx --yes backlog.md@1.57.4 task edit 123 --append-notes "Decision: defer advanced filters to v2 because evidence is weak."`
+  - `npx --yes backlog.md@1.57.4 task edit 123 --append-notes "Complication: API rate limit required queueing; owner and mitigation recorded."`
+- Create or inspect milestones through the CLI:
+  - `npx --yes backlog.md@1.57.4 milestone add "Q3 Activation" --description "Activation outcome and launch gate" --due-date 2026-09-30`
+  - `npx --yes backlog.md@1.57.4 milestone list`
+- Finalize only after viewing the task, verifying every acceptance criterion and DoD item with real evidence, recording the result, and writing a final summary:
+  - `npx --yes backlog.md@1.57.4 task view 123 --plain`
+  - `npx --yes backlog.md@1.57.4 task edit 123 --check-ac 1 --check-dod 1`
+  - `npx --yes backlog.md@1.57.4 task edit 123 --final-summary "What changed, why, verification results, risks, and follow-ups."`
+  - `npx --yes backlog.md@1.57.4 task edit 123 -s "Done"`
+
+The PRD, roadmap, and status report remain useful communication artifacts, but their actionable work must link to canonical Backlog task IDs. Record decisions and complications in the task notes as they occur, and finalize every completed task rather than leaving it ambiguously active.
+
+### Goal hierarchy / context alignment checkpoint
+
+When intent describes an end goal or behavior spanning multiple tasks, establish
+or reuse a durable Backlog document, parent initiative/epic-equivalent task,
+applicable milestone, and a decision record when rationale matters. Create
+child tasks with `--parent`, link documents and decisions using `--add-doc` or
+`--add-ref`, and put the parent goal and alignment statement in each child
+description/plan. Inspect the parent and linked context before implementation;
+if the required hierarchy is missing, record it as a planning gap and
+stop/escalate before approving, prioritizing, or implementing. If a proposed
+subtask conflicts with the parent goal, record the conflict and stop/escalate
+rather than silently proceeding. Record scope or alignment decisions in task
+notes.
+
 ## 🛠️ Technical Deliverables
 
 ### Product Requirements Document (PRD)

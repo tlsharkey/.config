@@ -1,6 +1,9 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "subagent_depth": 3,
+    "skills": [
+        "~/.config/agents/skills"
+    ],
     "permission": {
         "bash": {
             "*": "ask",
@@ -64,16 +67,6 @@
                     "blender-mcp"
                 ]
             },
-            "backlog": {
-                "type": "local",
-                "command": [
-                    "npx",
-                    "--yes",
-                    "backlog.md@1.57.4",
-                    "mcp",
-                    "start"
-                ]
-            }
         },
         "aws-mcp": {
             "type": "local",

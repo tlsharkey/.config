@@ -606,6 +606,33 @@ merge_all_configs() {
 # Run the merge
 merge_all_configs
 
+# Install custom OpenCode agents with the same shadow-based change detection
+# used by the platform-specific configuration flow.
+install_custom_opencode_agents() {
+    local custom_dir="$AGENTS_DIR/custom-agents"
+    local target_dir="$HOME/.config/opencode/agents"
+    local shadow_dir="$GENERATED_DIR/opencode/custom-agents"
+
+    [[ -d "$custom_dir" ]] || return
+    if ! command -v opencode >/dev/null 2>&1 && [[ ! -d "$HOME/.config/opencode" ]]; then
+        echo -e "${YELLOW}[-]${NC} opencode: not installed, skipping custom agents"
+        return
+    fi
+
+    echo ""
+    echo -e "${BLUE}=== Installing Custom OpenCode Agents ===${NC}"
+    while IFS= read -r -d '' source_file; do
+        local filename=$(basename "$source_file")
+        local target_file="$target_dir/$filename"
+        local shadow_file="$shadow_dir/$filename"
+
+        echo "    [$filename]"
+        apply_three_way_merge "opencode" "$filename" "$source_file" "$target_file" "$shadow_file" "copy" || true
+    done < <(find "$custom_dir" -maxdepth 1 -type f -name "*.md" -print0 | sort -z)
+}
+
+install_custom_opencode_agents
+
 # Install agency-agents for supported tools
 install_agency_agents() {
     local agency_dir="$AGENTS_DIR/agency-agents"
