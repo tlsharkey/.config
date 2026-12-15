@@ -4,6 +4,13 @@
     "skills": [
         "~/.config/agents/skills"
     ],
+    "permissions": [
+        {
+            "action": "shell",
+            "resource": "npx --yes backlog.md@1.57.4 *",
+            "effect": "allow"
+        }
+    ],
     "permission": {
         "bash": {
             "*": "ask",
