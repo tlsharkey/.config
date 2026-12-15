@@ -182,6 +182,11 @@ parse_git_branch() {
     fi
 }
 
+# OSC Debugger
+osc-debugger() {
+    npx --yes --package=osc-debugger@latest osc-debugger "$@"
+}
+
 # Custom prompt
 PS1='\[\e[0;37m\]'         # white color
 PS1+='\u@\h '              # user@host

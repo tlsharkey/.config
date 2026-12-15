@@ -218,6 +218,11 @@ done
 
 eval $(thefuck --alias)
 
+# OSC
+osc-debugger() {
+    npx --yes --package=osc-debugger@latest osc-debugger "$@"
+}
+
 # Azure
 autoload bashcompinit && bashcompinit
 source $(brew --prefix)/etc/bash_completion.d/az
