@@ -59,6 +59,34 @@ function _G.markdown_fold_expr()
     return "="
 end
 
+-- Keep folded Python code readable while preserving its indentation.
+function _G.python_foldtext()
+    local start_line = vim.v.foldstart
+    local end_line = vim.v.foldend
+    local line_count = end_line - start_line + 1
+
+    local text = vim.fn.getline(start_line):gsub("%s+$", "")
+    local suffix = string.format(" ⋮ %d lines ", line_count)
+    local arrow = ""
+
+    local window = vim.api.nvim_get_current_win()
+    local window_info = vim.fn.getwininfo(window)[1]
+    local available_width = vim.api.nvim_win_get_width(window) - window_info.textoff
+    local text_width = available_width
+        - vim.fn.strdisplaywidth(suffix)
+        - vim.fn.strdisplaywidth(arrow)
+
+    if text_width > 0 then
+        text = vim.fn.strcharpart(text, 0, text_width)
+        text = text .. string.rep(
+            " ",
+            math.max(0, text_width - vim.fn.strdisplaywidth(text))
+        )
+    end
+
+    return text .. suffix .. arrow
+end
+
 -- Try treesitter folding for code languages
 vim.api.nvim_create_autocmd("FileType", {
     pattern = {
@@ -73,6 +101,14 @@ vim.api.nvim_create_autocmd("FileType", {
             vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
             vim.opt_local.foldlevel = 99
         end
+    end,
+})
+
+-- Use readable, right-aligned fold text for Python without changing fold ranges.
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "python",
+    callback = function()
+        vim.opt_local.foldtext = "v:lua.python_foldtext()"
     end,
 })
 
