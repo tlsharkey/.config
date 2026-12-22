@@ -103,6 +103,7 @@ alias aider='aider --env-file ~/.config/aider.env'
 alias resource='source ~/.config/bashrc'
 alias re-source='source ~/.config/bashrc'
 alias safe-env="awk -F= 'BEGIN { OFS=\"=\" } /^[[:space:]]*#/ || /^[[:space:]]*$/ { print; next } tolower(\$1) ~ /key|secret|pass|token|auth|private/ { print \$1, \"[REDACTED]\"; next } { print }'"
+alias qr="npx github:asharahmed/qr-cli"
 # ollama alias for asking a question
 alias ?=ollama_run
 alias aider='aider --model ollama_chat/phi4 --env-file ~/.config/aider.env'
