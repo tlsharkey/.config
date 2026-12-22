@@ -52,6 +52,75 @@ mkdir .agents
 
 That's it! No symlinks, no per-project scripts needed.
 
+## Backlog.md Workflow
+
+Backlog.md is CLI-first. When a project has a Backlog.md backlog, use the
+version-pinned command below for **every** Backlog command:
+
+```bash
+npx --yes backlog.md@1.57.4 <command>
+```
+
+Never use a bare `backlog` command or `npx backlog`; they are not valid
+substitutes for the pinned CLI. Use `--plain` for human-readable
+non-interactive output and `--json` for scripts or machine-readable output.
+Run `npx --yes backlog.md@1.57.4 <command> --help` before using an unfamiliar
+operation.
+
+### Initialization
+
+Initialize from the project root (or set `BACKLOG_CWD` for the target
+directory). Initialization must be non-interactive:
+
+```bash
+npx --yes backlog.md@1.57.4 init "Project Name" --defaults --integration-mode cli --agent-instructions agents
+```
+
+Use `--no-git` when the project is not Git-backed. After initialization,
+inspect the generated workflow with:
+
+```bash
+npx --yes backlog.md@1.57.4 instructions overview
+```
+
+### Lifecycle Rules
+
+- Search before creating work: `search`, `task list`, and `task view`.
+- Before creating or splitting work, read
+  `npx --yes backlog.md@1.57.4 instructions task-creation`.
+- Before planning, changing status or assignee, adding notes, or implementing,
+  read `npx --yes backlog.md@1.57.4 instructions task-execution`.
+- Before checking acceptance criteria, writing a final summary, or marking
+  work finished, read
+  `npx --yes backlog.md@1.57.4 instructions task-finalization`.
+- Keep the task as the plan of record. Update it through `task edit`; never
+  edit task, draft, document, decision, or milestone Markdown directly.
+- Mark verified work Done (or the configured final status) and leave it on the
+  board until cleanup. Archive with `task archive` when it should leave the
+  board; delete only after archiving and only when the record should be
+  permanently removed.
+
+See the reusable `skills/backlog-workflow/SKILL.md` for the command reference
+and end-to-end workflow.
+
+### Goal hierarchy / initiative context
+
+**For a user request describing an end state, sustained behavior, feature area,
+or long-term goal across multiple tasks, determine the planning hierarchy
+first.** Create or reuse, as applicable:
+
+1. A durable Backlog document for the goal and context.
+2. A parent initiative task as the epic-equivalent.
+3. A milestone when the goal is time- or release-bound.
+4. Decision records for rationale that should persist.
+
+Every specific implementation task must link to its parent with `--parent` and
+to its context documents or decisions with `--add-doc` or `--add-ref`. The task
+description must state how the subtask advances the parent goal. Before
+implementing a subtask, inspect the parent and linked context and decisions;
+flag any scope misalignment rather than silently proceeding. Reuse matching
+records, and ask before creating duplicates or changing the hierarchy.
+
 ## Documentation Hierarchy
 
 Both Claude and Gemini will check for documentation in this order:

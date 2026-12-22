@@ -19,3 +19,11 @@ Available here (macOS + Homebrew): `jq`, `yq` (mikefarah v4), `rg`, `fd`, `bat`,
 ## Install Hygiene
 
 Never pollute the global namespace — use project-local virtualenvs (`uv venv` → `.venv/`), `uvx` / `pnpm dlx` for one-off tools, `uv tool install` / `pipx` for CLIs, and local dev deps (`pnpm add -D`) instead of global installs. Ask before `brew install` or any `-g` install.
+
+## Backlog.md
+
+When a project uses Backlog.md, use `npx --yes backlog.md@1.57.4` for every
+Backlog command. Never use bare `backlog` or `npx backlog`; initialize
+non-interactively and make task changes through the CLI, not by editing
+Backlog Markdown files directly. See `~/.config/agents/skills/backlog-workflow/SKILL.md`
+for the workflow.

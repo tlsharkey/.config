@@ -109,6 +109,7 @@ alias ?=ollama_run
 alias aider='aider --model ollama_chat/phi4 --env-file ~/.config/aider.env'
 alias opencodeo='ollama launch opencode --model qwen3.6:latest'
 alias ssh-tunnel-ollama='ssh -v -N -T -o ServerAliveInterval=60 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=no -L 127.0.0.1:11434:127.0.0.1:11434'
+alias backlog="npx backlog.md@1.57.4"
 
 # AI Stuff
 OPENCODE_CONFIG="~/.config/opencode/opencode.json"
@@ -181,6 +182,11 @@ parse_git_branch() {
     else
         echo ""
     fi
+}
+
+# OSC Debugger
+osc-debugger() {
+    npx --yes --package=osc-debugger@latest osc-debugger "$@"
 }
 
 # Custom prompt

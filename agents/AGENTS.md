@@ -22,6 +22,32 @@ When working in a project, check for documentation in this order:
 3. **Global conventions**: `~/.config/agents/AGENTS.md` (your personal working style)
 4. **Templates**: `~/.config/agents/templates/` (starting points for new documents)
 
+## Backlog.md
+
+When a project uses Backlog.md, follow
+`~/.config/agents/skills/backlog-workflow/SKILL.md`. Use
+`npx --yes backlog.md@1.57.4` for every Backlog command; never use bare
+`backlog` or `npx backlog`. Initialize non-interactively and make all task
+changes through the CLI, not by editing Backlog Markdown files directly.
+
+### Goal hierarchy / initiative context
+
+**When a request names an end state, sustained behavior, feature area, or
+long-term goal spanning multiple tasks, determine the goal hierarchy before
+starting implementation.** Create or reuse:
+
+1. A durable Backlog document for the goal and its context.
+2. A parent initiative task as the epic-equivalent.
+3. A milestone when the goal is time- or release-bound.
+4. Decision records for durable rationale.
+
+Specific implementation tasks must link to the parent with `--parent` and to
+context documents or decisions with `--add-doc` or `--add-ref`. Their
+descriptions must explain how the subtask advances the parent goal. Inspect the
+parent and linked context before implementing each subtask, and flag scope
+misalignment instead of silently proceeding. Reuse existing matching records;
+ask before creating duplicates or changing the hierarchy.
+
 ## Markdown File Naming Conventions
 
 - **Use kebab-case**: `user-authentication.md`, `api-refactor.md`

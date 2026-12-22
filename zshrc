@@ -110,6 +110,8 @@ alias ssh-tunnel-ollama='ssh -v -N -T -o ServerAliveInterval=60 -o ServerAliveCo
 alias yt-dlp="~/Applications/yt-dlp/.venv/bin/yt-dlp"
 alias yt-dl="yt-dlp"
 alias bell="echo -e '\a'"
+# Backlog
+alias backlog="npx backlog.md@1.57.4"
 
 # Azure
 autoload bashcompinit && bashcompinit
@@ -218,6 +220,11 @@ for file in ~/.config/zshrc\.*; do
 done
 
 eval $(thefuck --alias)
+
+# OSC
+osc-debugger() {
+    npx --yes --package=osc-debugger@latest osc-debugger "$@"
+}
 
 # Azure
 autoload bashcompinit && bashcompinit

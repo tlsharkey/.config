@@ -244,3 +244,18 @@ Go into 1password, find the git signing key and select the option to sign git co
 
 ## Multimedia Codecs
 # see https://rpmfusion.org/Howto/Multimedia
+
+###############################################################################
+# Documentation only: Backlog.md setup
+#
+# Use the pinned CLI for every Backlog.md command:
+#
+#   npx --yes backlog.md@1.57.4 <command>
+#
+# Initialize Backlog.md separately in each project, then read its workflow:
+#
+#   cd /path/to/project
+#   npx --yes backlog.md@1.57.4 init "Project Name" --defaults --integration-mode cli --agent-instructions agents
+#   npx --yes backlog.md@1.57.4 instructions overview
+#
+# Never edit Backlog Markdown directly; make task changes through the CLI.

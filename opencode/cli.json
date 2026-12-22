@@ -10,7 +10,7 @@
   },
   "session": {
     "sidebar": "auto",
-    "scrollbar": false,
+    "scrollbar": true,
     "thinking": "hide",
     "permissions": "prompt",
     "grouping": "auto"
