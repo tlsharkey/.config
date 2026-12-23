@@ -102,6 +102,7 @@ alias re-source='source ~/.config/zshrc'
 alias resource='source ~/.config/zshrc'
 alias .config='cd ~/.config'
 alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
+alias qr="npx github:asharahmed/qr-cli"
 # ollama
 alias llm='ollama run gemma2:latest you are a smart command prompt that converts regular language into zsh script for macos. Whatever you say will be immediately entered into a terminal. respond in plain shell text. no markdown, no code blocks, no explanations. Just do the following prompt: '
 alias opencodeo='ollama launch opencode --model $DEFAULT_OLLAMA_MODEL'
