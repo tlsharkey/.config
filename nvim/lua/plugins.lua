@@ -12,6 +12,21 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local function copy_node_path(state, use_relative_path)
+    local node = state.tree:get_node()
+    if not node then
+        vim.notify("No Neo-tree node selected", vim.log.levels.WARN)
+        return
+    end
+
+    local path = vim.fn.fnamemodify(node:get_id(), use_relative_path and ":." or ":p")
+    vim.fn.setreg("+", path)
+    vim.notify("Copied path: " .. path)
+end
+
+-- Intentionally consume horizontal-scroll commands without affecting tree navigation.
+local function block_horizontal_scroll() end
+
 require("lazy").setup({
     -- Auto-completion engine
     {
@@ -911,6 +926,16 @@ require("lazy").setup({
             window = {
                 width = 30,
                 mappings = {
+                    ["zh"] = block_horizontal_scroll,
+                    ["zl"] = block_horizontal_scroll,
+                    ["zH"] = block_horizontal_scroll,
+                    ["zL"] = block_horizontal_scroll,
+                    ["zs"] = block_horizontal_scroll,
+                    ["ze"] = block_horizontal_scroll,
+                    ["<ScrollWheelLeft>"] = block_horizontal_scroll,
+                    ["<ScrollWheelRight>"] = block_horizontal_scroll,
+                    ["<S-ScrollWheelLeft>"] = block_horizontal_scroll,
+                    ["<S-ScrollWheelRight>"] = block_horizontal_scroll,
                     ["P"] = {
                         "toggle_preview",
                         config = {
@@ -920,6 +945,22 @@ require("lazy").setup({
                 },
             },
             filesystem = {
+                window = {
+                    mappings = {
+                        ["<leader>yp"] = function(state)
+                            copy_node_path(state, false)
+                        end,
+                        ["<leader>yr"] = function(state)
+                            copy_node_path(state, true)
+                        end,
+                        ["<leader>YR"] = function(state)
+                            copy_node_path(state, true)
+                        end,
+                        ["Y"] = function(state)
+                            copy_node_path(state, true)
+                        end,
+                    },
+                },
                 filtered_items = {
                     visible = true,
                     hide_dotfiles = false,
