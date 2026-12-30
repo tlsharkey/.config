@@ -79,6 +79,46 @@ vim.lsp.handlers["textDocument/signatureHelp"] = function(err, result, ctx, conf
     }))
 end
 
+-- Save files changed by an LSP rename, unless they already had unsaved changes
+local orig_rename = vim.lsp.handlers["textDocument/rename"]
+vim.lsp.handlers["textDocument/rename"] = function(err, result, ctx, config)
+    if err or not result then
+        return orig_rename(err, result, ctx, config)
+    end
+
+    local uris = vim.tbl_keys(result.changes or {})
+    local moved = {}
+    for _, change in ipairs(result.documentChanges or {}) do
+        if change.textDocument then
+            table.insert(uris, change.textDocument.uri)
+        elseif change.kind == "rename" then
+            moved[change.oldUri] = change.newUri
+        end
+    end
+
+    -- Must be checked before the edit is applied, which marks every buffer as modified
+    local dirty = {}
+    for _, uri in ipairs(uris) do
+        dirty[uri] = vim.bo[vim.uri_to_bufnr(uri)].modified
+    end
+
+    orig_rename(err, result, ctx, config)
+
+    for uri, was_modified in pairs(dirty) do
+        if not was_modified then
+            local bufnr = vim.uri_to_bufnr(moved[uri] or uri)
+            vim.b[bufnr].skip_format_on_save = true
+            local ok, msg = pcall(vim.api.nvim_buf_call, bufnr, function()
+                vim.cmd("silent update")
+            end)
+            vim.b[bufnr].skip_format_on_save = nil
+            if not ok then
+                vim.notify("Rename: could not save " .. vim.uri_to_fname(uri) .. ": " .. msg, vim.log.levels.WARN)
+            end
+        end
+    end
+end
+
 -- Configure diagnostic float windows with same styling
 vim.diagnostic.config({
     update_in_insert = true,  -- Show diagnostics while typing in insert mode

@@ -52,6 +52,11 @@ require("conform").setup({
     lsp_format = "fallback",
   },
   format_on_save = function(bufnr)
+    -- Set while saving files changed by an LSP rename (see lsp.lua)
+    if vim.b[bufnr].skip_format_on_save then
+      return nil
+    end
+
     local ft = vim.bo[bufnr].filetype
     -- Never autoformat Helm templates
     if ft == "helm" then
